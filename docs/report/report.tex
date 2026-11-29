@@ -5,8 +5,9 @@
 %  ../grafana-dashboard-simulated.png and ../grafana-forecast.png to Overleaf).
 %
 % Text in red (\fillin{...}) must be completed by the team before submission:
-% hardware measurements that need the physical board, and how the work was
-% divided. Search for "fillin" to find them all.
+% the hardware measurements and photo (Section ``Hardware Validation''), and how the
+% work was divided. When the hardware results are in, also update the Limitations
+% sentence ``All forecast results so far come from simulated data.'' Search for "fillin" to find them all.
 
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
@@ -524,15 +525,65 @@ published range stayed honest, but the point forecast was worse than doing nothi
 \end{figure}
 
 \subsection{Hardware Validation}
-\fillin{To be completed by the team after testing on the assembled board. Suggested measurements:
-(1) DHT11 reading compared with a reference thermometer and hygrometer at room temperature,
-with mean difference over at least 10 minutes;
-(2) time from the temperature crossing the threshold (e.g., warming the sensor by hand or with a
-hair dryer) to the buzzer sounding;
-(3) time for a threshold change from the web page and from MQTT to appear on the LCD;
-(4) Wi-Fi RSSI in the demo room and the number of sensor errors over a long run (e.g., 1 hour);
-(5) behavior when the laptop is switched off and back on (alerts continue, board reconnects).
-Report the numbers here in a table, and add a photo of the hardware.}
+\label{sec:hw}
+Finally, we validated the assembled board (Fig.~\ref{fig:hardware}) in \fillin{room or
+location}, with the server stack running on a laptop on the same Wi-Fi network.
+Table~\ref{tab:hw} summarizes the results.
+
+\emph{Sensor accuracy.} The DHT11 was placed next to a reference thermometer and
+hygrometer (\fillin{reference instrument}) for \fillin{duration, at least 10} minutes, and we
+compared the readings shown on the web dashboard with the reference every minute.
+
+\emph{Alert latency.} We warmed the sensor past the threshold \fillin{by hand or with a
+hair dryer} and timed how long it took for the buzzer to sound. The firmware checks every
+reading, so after the sensor itself registers the change the alert follows within one
+2\,s read interval.
+
+\emph{Settings.} We changed the threshold from the web page and over MQTT and timed how
+long it took for the change to appear on the LCD. Both paths update the display as
+soon as the new value is applied.
+
+\emph{Long run.} Over a one-hour run (about 1800 readings) we recorded the Wi-Fi signal
+strength and the number of failed sensor reads, both reported in the telemetry and shown
+in Grafana, together with the forecast error measured on the real room.
+
+\emph{Server outage.} We stopped the server stack while the room was above the threshold
+and then started it again. The LCD and buzzer should keep alerting while the server is
+down, and the board should reconnect within its 60\,s maximum retry interval.
+
+\begin{table}[t]
+  \caption{Hardware Validation on the Assembled Board}
+  \label{tab:hw}
+  \centering
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.58\columnwidth}>{\raggedright\arraybackslash}p{0.34\columnwidth}@{}}
+    \toprule
+    Measurement & Result \\
+    \midrule
+    Temperature vs.\ reference (mean difference) & \fillin{~}\,\textdegree C \\
+    Humidity vs.\ reference (mean difference) & \fillin{~}\,\% RH \\
+    Threshold crossed $\rightarrow$ buzzer sounds & \fillin{~}\,s \\
+    Threshold change on web page $\rightarrow$ LCD & \fillin{~}\,s \\
+    Threshold change over MQTT $\rightarrow$ LCD & \fillin{~}\,s \\
+    Wi-Fi RSSI in the demo room & \fillin{~}\,dBm \\
+    Failed sensor reads in one hour & \fillin{~} of \fillin{~} \\
+    Forecast MAE vs.\ persistence, real room & \fillin{~} vs.\ \fillin{~}\,\textdegree C \\
+    Alerts while the server is stopped & \fillin{yes / no} \\
+    Reconnected after the server restart & \fillin{~}\,s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[c][0.5\columnwidth][c]{0.95\columnwidth}{\centering
+    \fillin{Photo of the assembled board: NodeMCU, DHT11, LCD, and buzzer}}}
+  \caption{The assembled device.}
+  \label{fig:hardware}
+\end{figure}
+
+\fillin{One or two sentences on what the measurements show, e.g., whether the DHT11 stayed
+within its $\pm$2\,\textdegree C specification and whether anything behaved differently on the
+real board than in the tests.}
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
