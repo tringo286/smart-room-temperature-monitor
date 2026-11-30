@@ -55,7 +55,7 @@ Telegraf, InfluxDB) and shown in Grafana, and the board also serves its own web 
 with a 20-minute history and remote controls. A forecasting service fits a weighted trend to the
 last 15 minutes of readings, predicts the temperature 10 minutes ahead with a 95\,\%
 interval, shows the expected time to the alert on the LCD, and scores its own
-predictions. The firmware was tested on a laptop against fake hardware libraries:
+predictions. The firmware was tested on a laptop against simulated hardware libraries:
 26 tests found two defects, including one that left the board unresponsive 99\,\% of the
 time while the broker was unreachable (reduced to 11\,\%). An end-to-end test of the running stack (51 checks) found a third
 defect, in how the forecaster handled a device restart. We measured a median MQTT broker
@@ -99,7 +99,7 @@ The main contributions of this project are:
         ahead, warns before the threshold is reached, and continuously measures its own
         accuracy against a baseline.
   \item A host-based test harness that runs the unmodified firmware on a laptop against
-        fake hardware, and an end-to-end test of the running stack; together they
+        simulated hardware, and an end-to-end test of the running stack; together they
         found three defects.
   \item Measurements of the latency and failure-detection behavior of the pipeline.
 \end{itemize}
@@ -325,17 +325,18 @@ it extends beyond ``now'' and can later be compared with what actually happened
 \subsection{Development Tools}
 A Python simulator publishes realistic telemetry (a slow up-and-down wave, noise, and
 an optional heat ramp) with the same topics, payload, and Last Will as the board, and obeys the
-command topics. It allowed the pipeline and dashboards to be developed before the
-hardware was assembled and serves as a backup for the live demonstration.
+command topics. It allowed the pipeline and dashboards to be developed in parallel with the
+hardware and serves as a backup for the live demonstration.
 
 % ---------------------------------------------------------------------------
 \section{Testing and Evaluation}
 \label{sec:eval}
 
 \subsection{Host-Based Firmware Tests}
-Because the board was not always available to the whole team, we compiled the
-unmodified sketch on a laptop together with fake versions of the Arduino, Wi-Fi, web
-server, MQTT, DHT, and LCD libraries. The fakes record what the firmware does (LCD
+To test the firmware automatically and repeatably, including failures that are hard to
+create on the board such as a broker outage, we compiled the unmodified sketch on a laptop
+together with simulated versions of the Arduino, Wi-Fi, web server, MQTT, DHT, and LCD
+libraries. The simulated libraries record what the firmware does (LCD
 contents, buzzer frequency, published messages, HTTP responses) and let a test control
 simulated time, sensor values, Wi-Fi, and broker availability. Each test runs in a
 separate process, so it starts from a freshly booted board, and the build uses
@@ -591,7 +592,7 @@ real board than in the tests.}
 \emph{Challenges.} The main challenges were keeping the single-threaded firmware
 responsive while it serves a web page, maintains an MQTT session, and reads a slow
 sensor; making the system behave sensibly when the network or sensor fails; and
-developing without constant access to the hardware. The non-blocking loop, the retry
+testing failures that are hard to reproduce on the board. The non-blocking loop, the retry
 back-off, the explicit sensor-error state, and the host-based tests address these.
 
 \emph{Limitations.} The DHT11 has coarse accuracy, so it is suitable for comfort
@@ -614,7 +615,7 @@ that measures, displays, and alerts locally; an MQTT-based pipeline that stores 
 data in a time-series database; and two dashboards for live and historical views with
 remote control. Running the alarm logic at the edge keeps the room protected when the
 network fails, and the retained status with Last Will makes device failures visible.
-Testing the firmware on a laptop against fake hardware proved worthwhile: it found
+Testing the firmware on a laptop against simulated hardware proved worthwhile: it found
 a defect that would have frozen the board during the demonstration whenever the server
 was unreachable. An end-to-end test of the running stack found a third defect, in how
 the forecaster handled a device restart. The forecasting service turns the system from reactive to proactive: in

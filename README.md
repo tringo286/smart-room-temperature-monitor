@@ -45,7 +45,7 @@ Results so far, all measured on the server stack and with simulated sensor data 
 
 | What | Result |
 |---|---|
-| Firmware tests on a computer (fake hardware) | 26 tests, plus 14 forecast-model tests; found 2 defects |
+| Firmware tests on a computer (simulated hardware) | 26 tests, plus 14 forecast-model tests; found 2 defects |
 | End-to-end test of the running stack | 51 of 51 checks pass; found a third defect (forecasts after a device restart) |
 | Board frozen while the broker is unreachable | 99 % of the time before the fix, 11 % after |
 | MQTT broker hop, publish to stored in InfluxDB | 1.7 ms and 4.6 s (medians) |
@@ -308,7 +308,7 @@ Then pick the simulated device (`sim1` or `demo` in the commands above) from the
 
 ### Firmware tests (no board needed)
 
-`tests/firmware/` compiles the real sketch on your computer against small fake versions of the Arduino, ESP8266 Wi-Fi, web server, MQTT, DHT, and LCD libraries, then runs it with simulated time, sensor readings, and broker outages:
+`tests/firmware/` compiles the real sketch on your computer against small simulated versions of the Arduino, ESP8266 Wi-Fi, web server, MQTT, DHT, and LCD libraries, then runs it with simulated time, sensor readings, and broker outages:
 
 ```bash
 python3 tests/firmware/run_tests.py
@@ -372,7 +372,7 @@ Reload the browser after editing `dashboard_page.h`.
 - `tools/preview_dashboard.py` - Local preview of the web dashboard with mock data.
 - `tools/build_grafana_dashboard.py` - Generates the Grafana dashboard JSON.
 - `tools/measure_pipeline.py` - Measures the pipeline latencies and offline detection used in the report.
-- `tests/firmware/` - Firmware tests that run on a computer with fake hardware libraries.
+- `tests/firmware/` - Firmware tests that run on a computer with simulated hardware libraries (in `fakes/`).
 - `tests/forecaster/` - Unit tests for the forecast model.
 - `tests/system/` - End-to-end test of the running server stack.
 - `docs/report/` - Project report (LaTeX source and PDF).
