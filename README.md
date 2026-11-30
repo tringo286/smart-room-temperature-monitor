@@ -55,8 +55,10 @@ Results so far, all measured on the server stack and with simulated sensor data 
 
 ## Team
 
-- **Tri Ngo** - Hardware: the first version of the firmware, wiring, assembling the board, and the hardware validation.
-- **Lam Nguyen** - Software and documentation: the MQTT and storage pipeline, the firmware's networking features, the web and Grafana dashboards, the forecasting service, the tests and measurements, the report, and the presentation.
+- **Tri Ngo** - Hardware: wiring, the first version of the firmware, assembling the board, and the hardware validation.
+- **Lam Nguyen** - Software: the MQTT and storage pipeline, the firmware's networking features, the web and Grafana dashboards, the forecasting service, and the tests and measurements.
+
+The report and the presentation are shared between both of us.
 
 ## Components
 
