@@ -116,8 +116,8 @@ class Forecaster:
         x0 = HORIZON_S / 60.0
         predicted = level + slope * x0
         var_fit = s2 * (1.0 / n_eff + (x0 - xm) ** 2 / (sxx * n_eff / sw))
-        # The DHT11 reports whole degrees, so the reading we are predicting is
-        # itself rounded: add the rounding error (uniform, variance res^2 / 12).
+        # Some DHT11 modules report whole degrees, others tenths: the reading we are
+        # predicting is itself rounded, so add the rounding error (uniform, variance res^2 / 12).
         # Without this the 95 % interval only covered ~89 % in simulation.
         res = 1.0 if all(abs(y - round(y)) < 1e-6 for y in ys) else 0.1
         half_width = Z_95 * math.sqrt(s2 + var_fit + res * res / 12)

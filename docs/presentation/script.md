@@ -1,7 +1,7 @@
 # 3-minute presentation script
 
 Smart Room Temperature Monitor, CMPE 286: seven slides, about 180 seconds.
-Total: 412 words, which is about 3 minutes at a steady 140 words per minute. The same text is in each slide's speaker notes in the deck, [smart-room-presentation.pptx](smart-room-presentation.pptx).
+Total: 413 words, which is about 3 minutes at a steady 140 words per minute. The same text is in each slide's speaker notes in the deck, [smart-room-presentation.pptx](smart-room-presentation.pptx).
 
 Tips: practise with a timer, and pause briefly on the forecast and testing numbers. If you run long, shorten slide 4 first.
 
@@ -47,6 +47,6 @@ An end-to-end test of the live stack passes all 51 checks, and it caught another
 
 ## Slide 7: Takeaway [2:45–3:00, about 15 seconds]
 
-To sum up: the alarm runs on the board, so the room stays protected when the network fails, and the forecast warns ahead of time. Next: validate on the real board, add fan control, push alerts and secure MQTT. Thank you! Questions?
+To sum up: the alarm runs on the board, so the room stays protected when the network fails, and the forecast warns ahead of time. Next: finish measuring on the real board, add fan control, push alerts and secure MQTT. Thank you! Questions?
 
-*42 words*
+*43 words*

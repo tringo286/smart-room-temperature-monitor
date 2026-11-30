@@ -76,7 +76,7 @@ class ForecastModelTest(unittest.TestCase):
         self.assertGreater(covered / trials, 0.85)
 
     def test_interval_covers_truth_at_dht11_resolution(self):
-        # The DHT11 reports whole degrees.
+        # Some DHT11 modules report whole degrees.
         rng = random.Random(7)
         covered, trials = 0, 300
         for _ in range(trials):

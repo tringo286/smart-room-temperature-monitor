@@ -2,10 +2,10 @@
 %
 % Build:  cd docs/report && latexmk -pdf report.tex
 % (or upload this folder plus ../data-flow.png, ../web-dashboard.png,
-%  ../grafana-dashboard-simulated.png and ../grafana-forecast.png to Overleaf).
+%  ../grafana-dashboard-simulated.png, ../grafana-forecast.png and ../hardware.jpg to Overleaf).
 %
 % Text in red (\fillin{...}) must be completed by the team before submission:
-% the hardware measurements and photo (Section ``Hardware Validation''). When the
+% the hardware measurements (Section ``Hardware Validation''). When the
 % hardware results are in, also update the Limitations
 % sentence ``All forecast results so far come from simulated data.'' Search for "fillin" to find them all.
 
@@ -229,6 +229,7 @@ tag, so telemetry lands in the measurement \code{room\_climate}, status in
 
 % ---------------------------------------------------------------------------
 \section{Implementation}
+\label{sec:impl}
 
 \subsection{Firmware}
 The firmware is written in C++ with the Arduino core for the ESP8266, using the DHT,
@@ -306,7 +307,9 @@ noise. The forecast for the horizon $h = 10$ minutes is
 where $s^2$ is the weighted residual variance, $\sigma^2_{\mathrm{fit}}(h)$ is the variance of
 the fitted line at $h$ (using the effective number of readings
 $n_{\mathrm{eff}} = (\sum w_i)^2 / \sum w_i^2$), and $r^2/12$ is the rounding error of a sensor
-with resolution $r$ (1\,\textdegree C for the DHT11). If the temperature rises faster than
+with resolution $r$: 1\,\textdegree C for DHT11 modules that report whole degrees and
+0.1\,\textdegree C for those that report tenths, such as ours; the service detects which from
+the readings. If the temperature rises faster than
 0.02\,\textdegree C/min, the time to the threshold $\theta$ is estimated as $(\theta - a)/b$ and
 reported when it is under 60 minutes. A forecast is published only after five minutes of
 readings, and the history is reset after a gap of more than a minute or when the device's
@@ -466,7 +469,7 @@ with PubSubClient's default of 15\,s we measured 24\,s.
 We evaluated the forecaster in two ways, both with simulated data. Offline, the unit tests
 replay synthetic warm-ups; Table~\ref{tab:forecast} reports the 10-minute-ahead results.
 On a straight warm-up the forecast error is about a quarter of the persistence error, and
-modeling the DHT11's whole-degree rounding brings the interval coverage from 87\,\% to the
+modeling the rounding of a sensor that reports whole degrees brings the interval coverage from 87\,\% to the
 nominal 95\,\%. On a curved warm-up, however, the noise-only interval contained the true
 value only 8\,\% of the time; widening it from the measured MAE restored coverage at the
 cost of a wider ($\pm$2.1\,\textdegree C) interval.
@@ -527,9 +530,11 @@ published range stayed honest, but the point forecast was worse than doing nothi
 
 \subsection{Hardware Validation}
 \label{sec:hw}
-Finally, we validated the assembled board (Fig.~\ref{fig:hardware}) in \fillin{room or
-location}, with the server stack running on a laptop on the same Wi-Fi network.
-Table~\ref{tab:hw} summarizes the results.
+Finally, we validated the assembled board (Fig.~\ref{fig:hardware}), which runs the firmware
+described in Section~\ref{sec:impl}, in \fillin{room or location}, with the server stack running on a
+laptop on the same Wi-Fi network. Table~\ref{tab:hw} summarizes the results. The LCD in
+Fig.~\ref{fig:hardware} also shows that our DHT11 module reports temperature in tenths of a
+degree (21.4\,\textdegree C) rather than whole degrees, while humidity comes in whole percent.
 
 \emph{Sensor accuracy.} The DHT11 was placed next to a reference thermometer and
 hygrometer (\fillin{reference instrument}) for \fillin{duration, at least 10} minutes, and we
@@ -576,9 +581,9 @@ down, and the board should reconnect within its 60\,s maximum retry interval.
 
 \begin{figure}[t]
   \centering
-  \fbox{\parbox[c][0.5\columnwidth][c]{0.95\columnwidth}{\centering
-    \fillin{Photo of the assembled board: NodeMCU, DHT11, LCD, and buzzer}}}
-  \caption{The assembled device.}
+  \includegraphics[width=0.85\columnwidth]{hardware.jpg}
+  \caption{The assembled device running the firmware: the NodeMCU, the DHT11 (blue), and the
+  buzzer on the breadboard, and the LCD showing 21.4\,\textdegree C and 72.0\,\% humidity.}
   \label{fig:hardware}
 \end{figure}
 

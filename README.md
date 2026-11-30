@@ -62,6 +62,10 @@ The report and the presentation are shared between both of us.
 
 ## Components
 
+The assembled board running the firmware (NodeMCU, DHT11, buzzer, and LCD):
+
+![The assembled board: NodeMCU ESP8266 and DHT11 on a breadboard, with the LCD showing 21.4 °C and 72.0 % humidity](docs/hardware.jpg)
+
 - NodeMCU ESP8266
 - DHT11 temperature and humidity sensor
 - 16x2 LCD with I2C backpack
@@ -147,7 +151,7 @@ The `forecaster` service (in `server/forecaster/`, started with the rest of the 
 
 The first forecast appears after 5 minutes of readings. If the device sends no readings for more than a minute, or restarts (its uptime goes back to zero), the forecaster starts over, and the NodeMCU ignores forecasts older than 2 minutes.
 
-The 95 % range starts from the standard regression formula, which allows for sensor noise and for the DHT11 reporting whole degrees. In simulation with a straight-line warm-up it contained the actual reading about 95 % of the time at both 0.1 °C and 1 °C resolution. The formula cannot know when the trend is about to bend, for example when a heater cycles or the room stops warming up: on a simulated warm-up with a slow 20-minute wave, the formula's range contained the reading only 8 % of the time. So once 10 forecasts have been scored, the range is widened to at least what the measured errors imply (1.96 × 1.25 × MAE, the 95 % range for normally distributed errors), and the dashboard shows the resulting hit rate.
+The 95 % range starts from the standard regression formula, which allows for sensor noise and for the sensor's rounding (some DHT11 modules report whole degrees, ours reports tenths; the forecaster detects which). In simulation with a straight-line warm-up it contained the actual reading about 95 % of the time at both 0.1 °C and 1 °C resolution. The formula cannot know when the trend is about to bend, for example when a heater cycles or the room stops warming up: on a simulated warm-up with a slow 20-minute wave, the formula's range contained the reading only 8 % of the time. So once 10 forecasts have been scored, the range is widened to at least what the measured errors imply (1.96 × 1.25 × MAE, the 95 % range for normally distributed errors), and the dashboard shows the resulting hit rate.
 
 Example forecast message:
 
