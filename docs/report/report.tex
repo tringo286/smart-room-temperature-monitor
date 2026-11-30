@@ -5,8 +5,8 @@
 %  ../grafana-dashboard-simulated.png and ../grafana-forecast.png to Overleaf).
 %
 % Text in red (\fillin{...}) must be completed by the team before submission:
-% the hardware measurements and photo (Section ``Hardware Validation''), and how the
-% work was divided. When the hardware results are in, also update the Limitations
+% the hardware measurements and photo (Section ``Hardware Validation''). When the
+% hardware results are in, also update the Limitations
 % sentence ``All forecast results so far come from simulated data.'' Search for "fillin" to find them all.
 
 \documentclass[conference]{IEEEtran}
@@ -630,7 +630,11 @@ the broker is unreachable, and securing MQTT with authentication and TLS.
 
 % ---------------------------------------------------------------------------
 \section*{Acknowledgment}
-\fillin{State how the team divided the work.} AI tools were used, as permitted by the course
+Tri Ngo wrote the first version of the firmware and the wiring instructions, assembled the
+hardware, and carried out the hardware validation (Section~\ref{sec:hw}). Lam Nguyen developed
+the rest of the system: the MQTT and storage pipeline, the networking features of the firmware,
+the on-device and Grafana dashboards, the forecasting service, and the tests and measurements,
+and prepared this report and the presentation. AI tools were used, as permitted by the course
 instructor: Claude Code (Anthropic), an AI coding agent, helped write and test the software,
 run the measurements and tests reported here, and draft this report and the presentation.
 The authors directed this work and are responsible for its content.

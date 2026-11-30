@@ -37,7 +37,7 @@ Everything to the right of the NodeMCU runs in Docker on a laptop (or Raspberry 
 
 ## Report and Presentation
 
-- **Report** (IEEE conference format): [docs/report/report.pdf](docs/report/report.pdf), source [report.tex](docs/report/report.tex). Build it with `cd docs/report && latexmk -pdf report.tex`. The red `[...]` placeholders still need to be filled in by the team: the hardware measurements and photo in the Hardware Validation section (Table VI, Fig. 5), and how the work was divided.
+- **Report** (IEEE conference format): [docs/report/report.pdf](docs/report/report.pdf), source [report.tex](docs/report/report.tex). Build it with `cd docs/report && latexmk -pdf report.tex`. The red `[...]` placeholders are the hardware measurements and photo in the Hardware Validation section (Table VI, Fig. 5), which Tri is collecting on the assembled board.
 - **Slides** (3 minutes, 7 slides, script in the speaker notes): [docs/presentation/smart-room-presentation.pptx](docs/presentation/smart-room-presentation.pptx)
 - **Presentation script** with timings for each slide: [docs/presentation/script.md](docs/presentation/script.md)
 
@@ -52,6 +52,11 @@ Results so far, all measured on the server stack and with simulated sensor data 
 | Device shown offline | 0.01 s after a reset, 24 s after a silent power loss |
 | ESP8266 build | 39 % of RAM, 29 % of flash |
 | Forecast, 10 minutes ahead, simulated heat event | alert announced 16–18 min early; error 0.9 °C vs 2.7 °C for "same as now" |
+
+## Team
+
+- **Tri Ngo** - Hardware: the first version of the firmware, wiring, assembling the board, and the hardware validation.
+- **Lam Nguyen** - Software and documentation: the MQTT and storage pipeline, the firmware's networking features, the web and Grafana dashboards, the forecasting service, the tests and measurements, the report, and the presentation.
 
 ## Components
 
