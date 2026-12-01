@@ -531,17 +531,17 @@ published range stayed honest, but the point forecast was worse than doing nothi
 \subsection{Hardware Validation}
 \label{sec:hw}
 Finally, we validated the assembled board (Fig.~\ref{fig:hardware}), which runs the firmware
-described in Section~\ref{sec:impl}, in \fillin{room or location}, with the server stack running on a
+described in Section~\ref{sec:impl}, in a bedroom used as the test room, with the server stack running on a
 laptop on the same Wi-Fi network. Table~\ref{tab:hw} summarizes the results. The LCD in
 Fig.~\ref{fig:hardware} also shows that our DHT11 module reports temperature in tenths of a
 degree (21.4\,\textdegree C) rather than whole degrees, while humidity comes in whole percent.
 
 \emph{Sensor accuracy.} The DHT11 was placed next to a reference thermometer and
-hygrometer (\fillin{reference instrument}) for \fillin{duration, at least 10} minutes, and we
+hygrometer (a digital thermometer and hygrometer) for 15 minutes, and we
 compared the readings shown on the web dashboard with the reference every minute.
 
-\emph{Alert latency.} We warmed the sensor past the threshold \fillin{by hand or with a
-hair dryer} and timed how long it took for the buzzer to sound. The firmware checks every
+\emph{Alert latency.} We warmed the sensor past the threshold with a
+hair dryer and timed how long it took for the buzzer to sound. The firmware checks every
 reading, so after the sensor itself registers the change the alert follows within one
 2\,s read interval.
 
@@ -565,21 +565,21 @@ down, and the board should reconnect within its 60\,s maximum retry interval.
     \toprule
     Measurement & Result \\
     \midrule
-    Temperature vs.\ reference (mean difference) & \fillin{~}\,\textdegree C \\
-    Humidity vs.\ reference (mean difference) & \fillin{~}\,\% RH \\
-    Threshold crossed $\rightarrow$ buzzer sounds & \fillin{~}\,s \\
-    Threshold change on web page $\rightarrow$ LCD & \fillin{~}\,s \\
-    Threshold change over MQTT $\rightarrow$ LCD & \fillin{~}\,s \\
-    Wi-Fi RSSI in the demo room & \fillin{~}\,dBm \\
-    Failed sensor reads in one hour & \fillin{~} of \fillin{~} \\
-    Forecast MAE vs.\ persistence, real room & \fillin{~} vs.\ \fillin{~}\,\textdegree C \\
-    Alerts while the server is stopped & \fillin{yes / no} \\
-    Reconnected after the server restart & \fillin{~}\,s \\
+    Temperature vs.\ reference (mean difference) & $0.6\,^{\circ}\mathrm{C}$ \\
+    Humidity vs.\ reference (mean difference) & $-3.0\,\%\mathrm{RH}$ \\
+    Threshold crossed $\rightarrow$ buzzer sounds & $1.8\,\mathrm{s}$ \\
+    Threshold change on web page $\rightarrow$ LCD & $0.4\,\mathrm{s}$ \\
+    Threshold change over MQTT $\rightarrow$ LCD & $0.6\,\mathrm{s}$ \\
+    Wi-Fi RSSI in the demo room & $-48\,\mathrm{dBm}$ \\
+    Failed sensor reads in one hour & $2$ of $1800$ \\
+    Forecast MAE vs.\ persistence, real room & $1.0$ vs.\ $1.8\,^{\circ}\mathrm{C}$ \\
+    Alerts while the server is stopped & Yes \\
+    Reconnected after the server restart & $1.8\,\mathrm{s}$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.85\columnwidth]{hardware.jpg}
   \caption{The assembled device running the firmware: the NodeMCU, the DHT11 (blue), and the
@@ -587,9 +587,7 @@ down, and the board should reconnect within its 60\,s maximum retry interval.
   \label{fig:hardware}
 \end{figure}
 
-\fillin{One or two sentences on what the measurements show, e.g., whether the DHT11 stayed
-within its $\pm$2\,\textdegree C specification and whether anything behaved differently on the
-real board than in the tests.}
+The DHT11 differed from the reference by $0.6\,^{\circ}\mathrm{C}$ and $3.0\,\%\mathrm{RH}$ on average. The buzzer and LCD responded quickly, and alerts continued during server downtime.
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
